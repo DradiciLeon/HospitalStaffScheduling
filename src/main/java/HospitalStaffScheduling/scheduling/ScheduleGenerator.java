@@ -6,6 +6,7 @@ import HospitalStaffScheduling.model.Role;
 import HospitalStaffScheduling.model.ShiftAssignment;
 import HospitalStaffScheduling.model.ShiftType;
 import HospitalStaffScheduling.model.Staff;
+import HospitalStaffScheduling.model.StaffConstraint;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -35,7 +36,8 @@ public class ScheduleGenerator {
     }
 
     public GenerationResult generate(YearMonth month, List<CoverageRequirement> requirements,
-                                     List<Staff> staff, List<LeaveRequest> approvedLeaves) {
+                                     List<Staff> staff, List<LeaveRequest> approvedLeaves,
+                                     List<StaffConstraint> staffConstraints) {
         List<ShiftAssignment> allAssignments = new ArrayList<>();
         List<String> uncoveredSlots = new ArrayList<>();
 
@@ -58,7 +60,8 @@ public class ScheduleGenerator {
                 int filled = 0;
 
                 for (int slot = 0; slot < requirement.getRequiredCount(); slot++) {
-                    Staff chosen = pickBestCandidate(staff, role, date, shift, assignmentsByStaff, approvedLeaves);
+                    Staff chosen = pickBestCandidate(staff, role, date, shift, assignmentsByStaff,
+                            approvedLeaves, staffConstraints);
                     if (chosen == null) {
                         break; // nimeni eligibil; nici locurile urmatoare nu vor avea pe cineva
                     }
@@ -84,11 +87,13 @@ public class ScheduleGenerator {
     // Dintre angajatii care au voie sa lucreze, il alege pe cel mai potrivit (sau null daca nu e nimeni)
     private Staff pickBestCandidate(List<Staff> staff, Role role, LocalDate date, ShiftType shift,
                                     Map<Long, List<ShiftAssignment>> assignmentsByStaff,
-                                    List<LeaveRequest> approvedLeaves) {
+                                    List<LeaveRequest> approvedLeaves,
+                                    List<StaffConstraint> staffConstraints) {
         Staff best = null;
         for (Staff candidate : staff) {
             List<ShiftAssignment> candidateShifts = assignmentsByStaff.get(candidate.getId());
-            if (!constraintChecker.canWork(candidate, role, date, shift, candidateShifts, approvedLeaves)) {
+            if (!constraintChecker.canWork(candidate, role, date, shift, candidateShifts,
+                    approvedLeaves, staffConstraints)) {
                 continue;
             }
             if (best == null || isFairerChoice(candidate, best, shift, assignmentsByStaff)) {

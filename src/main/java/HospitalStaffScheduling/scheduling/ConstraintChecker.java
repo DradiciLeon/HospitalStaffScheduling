@@ -5,6 +5,7 @@ import HospitalStaffScheduling.model.Role;
 import HospitalStaffScheduling.model.ShiftAssignment;
 import HospitalStaffScheduling.model.ShiftType;
 import HospitalStaffScheduling.model.Staff;
+import HospitalStaffScheduling.model.StaffConstraint;
 import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
@@ -23,12 +24,34 @@ public class ConstraintChecker {
     public static final long MIN_REST_HOURS = 11;
 
     public boolean canWork(Staff staff, Role requiredRole, LocalDate date, ShiftType shift,
-                           List<ShiftAssignment> staffAssignments, List<LeaveRequest> approvedLeaves) {
+                           List<ShiftAssignment> staffAssignments, List<LeaveRequest> approvedLeaves,
+                           List<StaffConstraint> staffConstraints) {
         return hasRequiredRole(staff, requiredRole)
                 && !isOnLeave(staff, date, approvedLeaves)
                 && !alreadyWorksThatDay(date, staffAssignments)
                 && hasEnoughRest(date, shift, staffAssignments)
-                && staysUnderWeeklyHours(staff, date, shift, staffAssignments);
+                && staysUnderWeeklyHours(staff, date, shift, staffAssignments)
+                && !isBlockedByConstraint(staff, date, shift, staffConstraints);
+    }
+
+    // Regula 6: respecta indisponibilitatile salvate de manager (ex. "nu poate lucra lunea noaptea")
+    public boolean isBlockedByConstraint(Staff staff, LocalDate date, ShiftType shift,
+                                         List<StaffConstraint> staffConstraints) {
+        for (StaffConstraint constraint : staffConstraints) {
+            if (!constraint.getStaff().getId().equals(staff.getId())) {
+                continue;
+            }
+            boolean sameWeekDay = constraint.getDayOfWeek() != null && constraint.getDayOfWeek() == date.getDayOfWeek();
+            boolean sameDate = constraint.getSpecificDate() != null && constraint.getSpecificDate().equals(date);
+            // Fara tura = toata ziua; altfel doar tura respectiva
+            boolean sameShift = constraint.getShiftType() == null
+                    || constraint.getShiftType().getId().equals(shift.getId());
+
+            if ((sameWeekDay || sameDate) && sameShift) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Regula 1: o asistenta nu poate ocupa locul unui medic si invers

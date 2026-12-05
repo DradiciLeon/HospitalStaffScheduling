@@ -10,10 +10,12 @@ import HospitalStaffScheduling.model.Schedule;
 import HospitalStaffScheduling.model.ScheduleStatus;
 import HospitalStaffScheduling.model.ShiftAssignment;
 import HospitalStaffScheduling.model.Staff;
+import HospitalStaffScheduling.model.StaffConstraint;
 import HospitalStaffScheduling.repository.CoverageRequirementRepository;
 import HospitalStaffScheduling.repository.LeaveRequestRepository;
 import HospitalStaffScheduling.repository.ScheduleRepository;
 import HospitalStaffScheduling.repository.ShiftAssignmentRepository;
+import HospitalStaffScheduling.repository.StaffConstraintRepository;
 import HospitalStaffScheduling.repository.StaffRepository;
 import HospitalStaffScheduling.scheduling.GenerationResult;
 import HospitalStaffScheduling.scheduling.ScheduleGenerator;
@@ -34,6 +36,7 @@ public class ScheduleService {
     private final StaffRepository staffRepository;
     private final CoverageRequirementRepository coverageRequirementRepository;
     private final LeaveRequestRepository leaveRequestRepository;
+    private final StaffConstraintRepository staffConstraintRepository;
     private final DepartmentService departmentService;
     private final NotificationService notificationService;
     private final ScheduleGenerator scheduleGenerator;
@@ -43,6 +46,7 @@ public class ScheduleService {
                            StaffRepository staffRepository,
                            CoverageRequirementRepository coverageRequirementRepository,
                            LeaveRequestRepository leaveRequestRepository,
+                           StaffConstraintRepository staffConstraintRepository,
                            DepartmentService departmentService,
                            NotificationService notificationService,
                            ScheduleGenerator scheduleGenerator) {
@@ -51,6 +55,7 @@ public class ScheduleService {
         this.staffRepository = staffRepository;
         this.coverageRequirementRepository = coverageRequirementRepository;
         this.leaveRequestRepository = leaveRequestRepository;
+        this.staffConstraintRepository = staffConstraintRepository;
         this.departmentService = departmentService;
         this.notificationService = notificationService;
         this.scheduleGenerator = scheduleGenerator;
@@ -85,7 +90,10 @@ public class ScheduleService {
         List<LeaveRequest> approvedLeaves = leaveRequestRepository.findLeavesInPeriod(
                 department.getId(), LeaveStatus.APPROVED, month.atDay(1), month.atEndOfMonth());
 
-        GenerationResult result = scheduleGenerator.generate(month, requirements, staff, approvedLeaves);
+        // Indisponibilitatile salvate de manager (ex. "Maria nu poate lucra lunea noaptea")
+        List<StaffConstraint> staffConstraints = staffConstraintRepository.findByStaffDepartmentId(department.getId());
+
+        GenerationResult result = scheduleGenerator.generate(month, requirements, staff, approvedLeaves, staffConstraints);
 
         for (ShiftAssignment assignment : result.assignments()) {
             assignment.setSchedule(schedule);
