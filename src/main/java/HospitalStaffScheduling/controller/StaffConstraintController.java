@@ -35,7 +35,7 @@ public class StaffConstraintController {
         return staffConstraintService.findById(id);
     }
 
-    // Aici ajunge si propunerea AI-ului, dupa ce managerul o confirma
+    // Angajatul trimite cererea (eventual completata de AI); porneste mereu ca PENDING
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public StaffConstraint create(@RequestBody StaffConstraint constraint) {
@@ -51,5 +51,16 @@ public class StaffConstraintController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         staffConstraintService.delete(id);
+    }
+
+    // Actiunile managerului: fara body, doar id-ul din adresa
+    @PutMapping("/{id}/approve")
+    public StaffConstraint approve(@PathVariable Long id) {
+        return staffConstraintService.approve(id);
+    }
+
+    @PutMapping("/{id}/reject")
+    public StaffConstraint reject(@PathVariable Long id) {
+        return staffConstraintService.reject(id);
     }
 }

@@ -2,6 +2,7 @@ package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.dto.GenerateScheduleRequest;
 import HospitalStaffScheduling.dto.GenerateScheduleResponse;
+import HospitalStaffScheduling.model.ApprovalStatus;
 import HospitalStaffScheduling.model.CoverageRequirement;
 import HospitalStaffScheduling.model.Department;
 import HospitalStaffScheduling.model.LeaveRequest;
@@ -85,13 +86,16 @@ public class ScheduleService {
         Schedule schedule = prepareDraftSchedule(department, month);
 
         // Datele de care are nevoie algoritmul, toate pentru sectia aleasa
-        List<Staff> staff = staffRepository.findByDepartmentId(department.getId());
+        // Doar angajatii activi pot primi ture noi
+        List<Staff> staff = staffRepository.findByDepartmentIdAndActiveTrue(department.getId());
         List<CoverageRequirement> requirements = coverageRequirementRepository.findByDepartmentId(department.getId());
         List<LeaveRequest> approvedLeaves = leaveRequestRepository.findLeavesInPeriod(
                 department.getId(), LeaveStatus.APPROVED, month.atDay(1), month.atEndOfMonth());
 
-        // Indisponibilitatile salvate de manager (ex. "Maria nu poate lucra lunea noaptea")
-        List<StaffConstraint> staffConstraints = staffConstraintRepository.findByStaffDepartmentId(department.getId());
+        // Doar disponibilitatile APROBATE de manager (ex. "Maria nu poate lucra lunea noaptea");
+        // cererile in asteptare sau respinse nu blocheaza nimic
+        List<StaffConstraint> staffConstraints = staffConstraintRepository.findByStaffDepartmentIdAndStatus(
+                department.getId(), ApprovalStatus.APPROVED);
 
         GenerationResult result = scheduleGenerator.generate(month, requirements, staff, approvedLeaves, staffConstraints);
 
@@ -114,7 +118,7 @@ public class ScheduleService {
         scheduleRepository.save(schedule);
 
         List<ShiftAssignment> assignments = shiftAssignmentRepository.findBySchedule(id);
-        List<Staff> departmentStaff = staffRepository.findByDepartmentId(schedule.getDepartment().getId());
+        List<Staff> departmentStaff = staffRepository.findByDepartmentIdAndActiveTrue(schedule.getDepartment().getId());
         for (Staff person : departmentStaff) {
             int shiftCount = countShiftsOf(person, assignments);
             notificationService.notify(person, "Programul pe " + schedule.getMonth() + "/" + schedule.getYear()

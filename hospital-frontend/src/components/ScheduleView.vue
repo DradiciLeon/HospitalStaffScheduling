@@ -38,34 +38,12 @@
     </v-alert>
     <v-alert v-else-if="justGenerated" type="success" class="mb-4">Toate turele au fost acoperite.</v-alert>
 
-    <!-- Grila: un rand pe angajat, o coloana pe zi; Z = zi, N = noapte -->
-    <div v-if="schedule" class="grid-wrapper mb-6">
-      <v-table density="compact" class="schedule-grid">
-        <thead>
-          <tr>
-            <th class="name-column">Angajat</th>
-            <th v-for="day in days" :key="day.number" class="text-center" :class="{ weekend: day.weekend }">
-              {{ day.number }}<br><small>{{ day.letter }}</small>
-            </th>
-            <th class="text-center">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="person in departmentStaff" :key="person.id">
-            <td class="name-column">
-              {{ person.name }} <small class="text-medium-emphasis">{{ person.role === 'DOCTOR' ? 'medic' : 'asist.' }}</small>
-            </td>
-            <td v-for="day in days" :key="day.number" class="text-center px-1" :class="{ weekend: day.weekend }">
-              <v-chip v-if="cells[person.id + '-' + day.number]" size="x-small" variant="flat"
-                      :color="isNight(cells[person.id + '-' + day.number]) ? 'indigo' : 'amber-darken-2'">
-                {{ cells[person.id + '-' + day.number].name.charAt(0) }}
-              </v-chip>
-            </td>
-            <td class="text-center">{{ totals[person.id] || 0 }}</td>
-          </tr>
-        </tbody>
-      </v-table>
-    </div>
+    <p v-if="schedule" class="text-medium-emphasis mb-1">Apasă pe o tură ca să o dai altui coleg.</p>
+    <schedule-grid v-if="schedule" class="mb-6" :staff="departmentStaff" :assignments="assignments"
+                   :year="Number(year)" :month="month" clickable @select="selectedAssignment = $event" />
+
+    <replace-shift-dialog :assignment="selectedAssignment" @close="selectedAssignment = null"
+                          @replaced="onReplaced" />
 
     <schedule-chat v-if="schedule" :schedule-id="schedule.id" />
   </v-container>
@@ -73,15 +51,14 @@
 
 <script>
 import api, { errorMessage, MONTHS } from '@/api'
+import ScheduleGrid from './ScheduleGrid.vue'
 import ScheduleChat from './ScheduleChat.vue'
-
-// Prima litera a zilei saptamanii, in ordinea din JavaScript (0 = duminica)
-const DAY_LETTERS = ['D', 'L', 'M', 'M', 'J', 'V', 'S']
+import ReplaceShiftDialog from './ReplaceShiftDialog.vue'
 
 export default {
   name: 'ScheduleView',
 
-  components: { ScheduleChat },
+  components: { ScheduleGrid, ScheduleChat, ReplaceShiftDialog },
 
   data() {
     // Implicit propunem luna urmatoare, ca un manager care planifica din timp
@@ -99,6 +76,7 @@ export default {
       uncoveredSlots: [],
       justGenerated: false,
       generating: false,
+      selectedAssignment: null,   // tura apasata in grila (pentru inlocuire)
       error: ''
     }
   },
@@ -108,40 +86,12 @@ export default {
       return this.schedule !== null && this.schedule.status === 'PUBLISHED'
     },
 
-    // Angajatii sectiei: intai medicii, apoi asistentele, fiecare grup alfabetic
+    // Angajatii activi ai sectiei, plus cei inactivi care inca au ture in acest program
+    // (ca managerul sa vada ce ture trebuie mutate de pe ei)
     departmentStaff() {
-      return this.staff
-        .filter(person => person.department.id === this.departmentId)
-        .sort((a, b) => a.role.localeCompare(b.role) || a.name.localeCompare(b.name))
-    },
-
-    // Zilele lunii, cu litera zilei si marcaj pentru weekend
-    days() {
-      const daysInMonth = new Date(this.year, this.month, 0).getDate()
-      const result = []
-      for (let number = 1; number <= daysInMonth; number++) {
-        const weekDay = new Date(this.year, this.month - 1, number).getDay()
-        result.push({ number, letter: DAY_LETTERS[weekDay], weekend: weekDay === 0 || weekDay === 6 })
-      }
-      return result
-    },
-
-    // Cauta rapid tura unei persoane intr-o zi: cheia "idAngajat-zi" -> tipul de tura
-    cells() {
-      const result = {}
-      for (const assignment of this.assignments) {
-        const day = Number(assignment.workDate.substring(8, 10))
-        result[assignment.staff.id + '-' + day] = assignment.shiftType
-      }
-      return result
-    },
-
-    totals() {
-      const result = {}
-      for (const assignment of this.assignments) {
-        result[assignment.staff.id] = (result[assignment.staff.id] || 0) + 1
-      }
-      return result
+      const withShifts = new Set(this.assignments.map(a => a.staff.id))
+      return this.staff.filter(person =>
+        person.department.id === this.departmentId && (person.active || withShifts.has(person.id)))
     }
   },
 
@@ -162,11 +112,6 @@ export default {
   },
 
   methods: {
-    // Tura de noapte se termina "mai devreme" decat incepe (19:00 -> 07:00)
-    isNight(shiftType) {
-      return shiftType.endTime < shiftType.startTime
-    },
-
     async loadSchedule() {
       this.schedule = null
       this.assignments = []
@@ -208,6 +153,16 @@ export default {
       }
     },
 
+    // Dupa o inlocuire: inchidem fereastra si reincarcam turele
+    async onReplaced() {
+      this.selectedAssignment = null
+      try {
+        this.assignments = (await api.get('/schedules/' + this.schedule.id + '/assignments')).data
+      } catch (e) {
+        this.error = errorMessage(e)
+      }
+    },
+
     async publish() {
       if (!window.confirm('După publicare, programul nu mai poate fi regenerat. Continui?')) {
         return
@@ -223,19 +178,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-/* Tabelul are ~33 de coloane, deci permitem derularea pe orizontala */
-.grid-wrapper {
-  overflow-x: auto;
-}
-
-.name-column {
-  white-space: nowrap;
-  min-width: 190px;
-}
-
-.weekend {
-  background-color: #f3f3f3;
-}
-</style>

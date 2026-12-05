@@ -1,5 +1,6 @@
 package HospitalStaffScheduling.ai;
 
+import HospitalStaffScheduling.model.ApprovalStatus;
 import HospitalStaffScheduling.model.CoverageRequirement;
 import HospitalStaffScheduling.model.LeaveRequest;
 import HospitalStaffScheduling.model.LeaveStatus;
@@ -78,7 +79,8 @@ public class ScheduleExplainer {
         List<CoverageRequirement> requirements = coverageRequirementRepository.findByDepartmentId(departmentId);
         List<LeaveRequest> leaves = leaveRequestRepository.findLeavesInPeriod(
                 departmentId, LeaveStatus.APPROVED, month.atDay(1), month.atEndOfMonth());
-        List<StaffConstraint> constraints = staffConstraintRepository.findByStaffDepartmentId(departmentId);
+        List<StaffConstraint> constraints = staffConstraintRepository.findByStaffDepartmentIdAndStatus(
+                departmentId, ApprovalStatus.APPROVED);
 
         StringBuilder text = new StringBuilder();
         text.append("Sectia: ").append(schedule.getDepartment().getName())
@@ -105,7 +107,7 @@ public class ScheduleExplainer {
                     .append(leave.getStartDate()).append(" - ").append(leave.getEndDate()).append("\n");
         }
 
-        text.append("Indisponibilitati salvate:\n");
+        text.append("Indisponibilitati aprobate:\n");
         for (StaffConstraint constraint : constraints) {
             text.append("- ").append(constraint.getStaff().getName()).append(": ")
                     .append(constraint.getDescription()).append("\n");

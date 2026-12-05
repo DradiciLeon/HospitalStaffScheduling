@@ -12,6 +12,9 @@ public interface StaffRepository extends JpaRepository<Staff, Long> {
     // Spring intelege din nume: "exista vreun Staff cu department.id = ?"
     boolean existsByDepartmentId(Long departmentId);
 
-    // Toti angajatii unei sectii: din ei alege algoritmul de planificare
+    // Toti angajatii unei sectii, inclusiv cei inactivi (pentru istoric)
     List<Staff> findByDepartmentId(Long departmentId);
+
+    // Doar angajatii activi ai unei sectii: din ei alege algoritmul de planificare
+    List<Staff> findByDepartmentIdAndActiveTrue(Long departmentId);
 }

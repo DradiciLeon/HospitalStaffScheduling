@@ -25,4 +25,7 @@ public interface ShiftAssignmentRepository extends JpaRepository<ShiftAssignment
             + "ORDER BY a.workDate")
     List<ShiftAssignment> findShiftsOfStaff(@Param("staffId") Long staffId,
                                             @Param("status") ScheduleStatus status);
+
+    // Turele unui angajat intr-un anumit program (pentru verificarea unei inlocuiri)
+    List<ShiftAssignment> findByScheduleIdAndStaffId(Long scheduleId, Long staffId);
 }

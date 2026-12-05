@@ -28,7 +28,7 @@ public class AiController {
     // Daca managerul e de acord, trimite rezultatul la POST /api/staff-constraints.
     @PostMapping("/parse-constraint")
     public StaffConstraint parseConstraint(@RequestBody ParseConstraintRequest request) {
-        return constraintParser.parse(request.text());
+        return constraintParser.parse(request.text(), request.staffId());
     }
 
     // Intrebare libera despre un program generat

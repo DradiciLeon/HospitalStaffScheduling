@@ -38,4 +38,30 @@ export const WEEK_DAYS = {
   FRIDAY: 'vineri', SATURDAY: 'sâmbătă', SUNDAY: 'duminică'
 }
 
+// Statusul cererilor (concedii si disponibilitate folosesc aceleasi valori)
+export const STATUSES = [
+  { title: 'În așteptare', value: 'PENDING' },
+  { title: 'Aprobat', value: 'APPROVED' },
+  { title: 'Respins', value: 'REJECTED' }
+]
+
+export function statusLabel(status) {
+  const found = STATUSES.find(s => s.value === status)
+  return found ? found.title : status
+}
+
+export function statusColor(status) {
+  if (status === 'APPROVED') return 'success'
+  if (status === 'REJECTED') return 'error'
+  return 'warning'
+}
+
+// Ziua unei cereri de disponibilitate: "în fiecare luni" sau o data anume
+export function describeDay(constraint) {
+  if (constraint.dayOfWeek) {
+    return 'în fiecare ' + WEEK_DAYS[constraint.dayOfWeek]
+  }
+  return constraint.specificDate
+}
+
 export default api

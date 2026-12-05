@@ -45,4 +45,10 @@ public class Staff {
     @ManyToOne
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
+
+    // Un angajat plecat nu se sterge (ar disparea istoricul lui), ci se dezactiveaza:
+    // nu mai primeste ture noi si nu se mai poate loga, dar programele vechi raman.
+    // "default true": angajatii deja existenti in baza raman activi cand apare coloana.
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean active = true;
 }

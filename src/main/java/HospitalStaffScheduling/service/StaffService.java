@@ -33,6 +33,7 @@ public class StaffService {
     public Staff create(Staff staff) {
         // Ignoram id-ul primit, altfel un POST ar putea suprascrie un angajat existent
         staff.setId(null);
+        staff.setActive(true);   // un angajat nou e mereu activ
         staff.setDepartment(loadDepartment(staff.getDepartment()));
         return staffRepository.save(staff);
     }
@@ -46,9 +47,23 @@ public class StaffService {
         return staffRepository.save(existing);
     }
 
+    // Stergerea merge doar pentru cineva fara istoric (ture, concedii...);
+    // altfel GlobalExceptionHandler raspunde cu 409. Pentru cei plecati se foloseste deactivate.
     public void delete(Long id) {
         Staff existing = findById(id);
         staffRepository.delete(existing);
+    }
+
+    public Staff deactivate(Long id) {
+        Staff staff = findById(id);
+        staff.setActive(false);
+        return staffRepository.save(staff);
+    }
+
+    public Staff activate(Long id) {
+        Staff staff = findById(id);
+        staff.setActive(true);
+        return staffRepository.save(staff);
     }
 
     // Clientul trimite doar {"id": 1}; luam sectia completa din baza (404 daca nu exista)

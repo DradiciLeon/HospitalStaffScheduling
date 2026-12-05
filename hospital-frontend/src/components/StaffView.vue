@@ -35,6 +35,7 @@
         <v-select v-model="filterRole" :items="roles" label="Filtrează după rol" clearable />
       </v-col>
       <v-col cols="12" md="4" class="d-flex align-center">
+        <v-switch v-model="showInactive" label="Arată și inactivii" color="primary" hide-details class="mr-4" />
         {{ filteredStaff.length }} angajați
       </v-col>
     </v-row>
@@ -46,6 +47,7 @@
           <th>Rol</th>
           <th>Secție</th>
           <th>Ore max / săpt.</th>
+          <th>Status</th>
           <th></th>
         </tr>
       </thead>
@@ -55,8 +57,16 @@
           <td>{{ roleLabel(person.role) }}</td>
           <td>{{ person.department.name }}</td>
           <td>{{ person.maxHoursPerWeek }}</td>
+          <td>
+            <v-chip :color="person.active ? 'success' : 'grey'" size="small">{{ person.active ? 'Activ' : 'Inactiv' }}</v-chip>
+          </td>
           <td class="text-right">
             <v-btn size="small" variant="text" @click="edit(person)">Editează</v-btn>
+            <!-- Pentru cine pleaca: ramane in istoric, dar nu mai primeste ture noi -->
+            <v-btn v-if="person.active" size="small" variant="text" color="warning" @click="setActive(person, false)">
+              Dezactivează
+            </v-btn>
+            <v-btn v-else size="small" variant="text" color="success" @click="setActive(person, true)">Reactivează</v-btn>
             <v-btn size="small" variant="text" color="error" @click="remove(person)">Șterge</v-btn>
           </td>
         </tr>
@@ -78,6 +88,7 @@ export default {
       roles: ROLES,
       filterDepartmentId: null,
       filterRole: null,
+      showInactive: false,
       form: this.emptyForm(),
       error: ''
     }
@@ -87,6 +98,7 @@ export default {
     // Se recalculeaza automat cand se schimba lista sau un filtru
     filteredStaff() {
       return this.staff.filter(person =>
+        (this.showInactive || person.active) &&
         (!this.filterDepartmentId || person.department.id === this.filterDepartmentId) &&
         (!this.filterRole || person.role === this.filterRole))
     }
@@ -144,8 +156,23 @@ export default {
       }
     },
 
+    // Dezactivare (active = false) sau reactivare (active = true)
+    async setActive(person, active) {
+      if (!active && !window.confirm(person.name + ' nu va mai primi ture noi și nu se va mai putea loga. ' +
+          'Turele deja planificate rămân; le poți muta din Program. Continui?')) {
+        return
+      }
+      this.error = ''
+      try {
+        await api.put('/staff/' + person.id + (active ? '/activate' : '/deactivate'))
+        await this.load()
+      } catch (e) {
+        this.error = errorMessage(e)
+      }
+    },
+
     async remove(person) {
-      if (!window.confirm('Ștergi angajatul ' + person.name + '?')) {
+      if (!window.confirm('Ștergi definitiv angajatul ' + person.name + '?')) {
         return
       }
       this.error = ''
@@ -153,8 +180,13 @@ export default {
         await api.delete('/staff/' + person.id)
         await this.load()
       } catch (e) {
-        // Ex: angajatul are ture sau concedii - serverul raspunde cu 409
-        this.error = errorMessage(e)
+        // 409 = angajatul are istoric (ture, concedii...) si serverul refuza stergerea
+        if (e.response && e.response.status === 409) {
+          this.error = 'Nu se poate șterge: ' + person.name + ' are deja istoric (ture, concedii sau cereri). ' +
+            'Folosește „Dezactivează”.'
+        } else {
+          this.error = errorMessage(e)
+        }
       }
     },
 

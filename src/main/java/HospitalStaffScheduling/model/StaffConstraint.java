@@ -15,8 +15,9 @@ import lombok.Setter;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 
-// O indisponibilitate a unui angajat, de ex. "Maria Popa nu poate lucra lunea noaptea".
-// Poate fi creata de mana sau propusa de AI dintr-o fraza scrisa de manager.
+// O cerere de disponibilitate a unui angajat, de ex. "Maria Popa nu poate lucra lunea noaptea".
+// Angajatul o trimite (eventual cu ajutorul AI-ului care completeaza formularul),
+// iar managerul o aproba sau o respinge, ca pe un concediu.
 // Ziua se da in UNUL din doua feluri:
 //   - dayOfWeek   = se repeta in fiecare saptamana (ex. MONDAY = in fiecare luni)
 //   - specificDate = o singura data (ex. 2027-01-24)
@@ -47,4 +48,9 @@ public class StaffConstraint {
     // Textul original sau motivul, ca managerul sa stie de unde vine regula
     @Column(length = 500)
     private String description;
+
+    // Il seteaza serverul: orice cerere noua porneste ca PENDING, apoi decide managerul
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ApprovalStatus status;
 }

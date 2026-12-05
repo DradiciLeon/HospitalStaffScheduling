@@ -58,6 +58,17 @@ public class StaffController {
         return staffService.update(id, staff);
     }
 
+    // Pentru angajatii plecati: raman in istoric, dar nu mai primesc ture noi
+    @PutMapping("/{id}/deactivate")
+    public Staff deactivate(@PathVariable Long id) {
+        return staffService.deactivate(id);
+    }
+
+    @PutMapping("/{id}/activate")
+    public Staff activate(@PathVariable Long id) {
+        return staffService.activate(id);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

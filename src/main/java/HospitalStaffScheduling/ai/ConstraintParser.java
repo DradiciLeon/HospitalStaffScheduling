@@ -42,19 +42,28 @@ public class ConstraintParser {
         this.shiftTypeRepository = shiftTypeRepository;
     }
 
-    public StaffConstraint parse(String text) {
+    // authorId: cand fraza e scrisa chiar de angajat ("Nu pot lucra lunea noaptea"), stim deja
+    // despre cine e vorba; cand e null, numele trebuie sa apara in fraza.
+    public StaffConstraint parse(String text, Long authorId) {
         if (text == null || text.isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Text is required");
         }
-        List<Staff> allStaff = staffRepository.findAll();
+        Staff author = null;
+        List<Staff> candidates = staffRepository.findAll();
+        if (authorId != null) {
+            author = staffRepository.findById(authorId)
+                    .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Staff not found"));
+            candidates = List.of(author);
+        }
         List<ShiftType> shiftTypes = shiftTypeRepository.findAll();
 
-        String answer = ollamaClient.chat(buildInstructions(), text, buildJsonSchema(allStaff, shiftTypes));
+        String answer = ollamaClient.chat(buildInstructions(author), text, buildJsonSchema(candidates, shiftTypes));
         Map<?, ?> data = jsonMapper.readValue(answer, Map.class);
 
         // AI-ul doar a citit fraza; verificarea si potrivirea cu baza de date o face codul nostru
         StaffConstraint constraint = new StaffConstraint();
-        constraint.setStaff(findStaff(allStaff, (String) data.get("staffName")));
+        // Daca stim autorul, nu ne bazam pe AI pentru nume
+        constraint.setStaff(author != null ? author : findStaff(candidates, (String) data.get("staffName")));
         constraint.setShiftType(findShiftType(shiftTypes, (String) data.get("shift")));
         constraint.setDescription(text);
 
@@ -78,8 +87,12 @@ public class ConstraintParser {
     }
 
     // Instructiunile pentru AI: ce inseamna fiecare camp si cum traduce zilele din romana
-    private String buildInstructions() {
-        return "Transformi o fraza scrisa de managerul unui spital intr-o constrangere de program.\n"
+    private String buildInstructions(Staff author) {
+        String whoWrote = author != null
+                ? "Fraza este scrisa chiar de angajatul " + author.getName() + " despre el insusi ('nu pot' = el nu poate).\n"
+                : "";
+        return "Transformi o fraza scrisa intr-un spital intr-o constrangere de program.\n"
+                + whoWrote
                 + "Data de azi: " + LocalDate.now() + ".\n"
                 + "Campuri:\n"
                 + "- staffName: numele angajatului, ales EXACT din lista permisa; " + UNKNOWN + " daca nu e clar.\n"
