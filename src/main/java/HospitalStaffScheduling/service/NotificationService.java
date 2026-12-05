@@ -3,6 +3,7 @@ package HospitalStaffScheduling.service;
 import HospitalStaffScheduling.model.Notification;
 import HospitalStaffScheduling.model.Staff;
 import HospitalStaffScheduling.repository.NotificationRepository;
+import HospitalStaffScheduling.websocket.NotificationSocketHandler;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,9 +15,12 @@ import java.util.List;
 public class NotificationService {
 
     private final NotificationRepository notificationRepository;
+    private final NotificationSocketHandler notificationSocketHandler;
 
-    public NotificationService(NotificationRepository notificationRepository) {
+    public NotificationService(NotificationRepository notificationRepository,
+                               NotificationSocketHandler notificationSocketHandler) {
         this.notificationRepository = notificationRepository;
+        this.notificationSocketHandler = notificationSocketHandler;
     }
 
     public List<Notification> findAll() {
@@ -35,6 +39,10 @@ public class NotificationService {
         notification.setMessage(message);
         notification.setSeen(false);
         notification.setCreatedAt(LocalDateTime.now());
-        return notificationRepository.save(notification);
+        Notification saved = notificationRepository.save(notification);
+
+        // Pe langa salvare, o trimitem live daca angajatul are aplicatia deschisa
+        notificationSocketHandler.send(saved);
+        return saved;
     }
 }

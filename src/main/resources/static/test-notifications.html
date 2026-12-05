@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Pagina simpla de test pentru notificarile live (WebSocket).
+     Se deschide la http://localhost:8083/test-notifications.html -->
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Test notificari live</title>
+    <style>
+        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
+        li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+<h2>Test notificari live (WebSocket)</h2>
+
+<label>Id angajat: <input id="staffId" value="36" size="4"></label>
+<button onclick="connect()">Conecteaza</button>
+<p id="status">Neconectat</p>
+<ul id="list"></ul>
+
+<script>
+    let socket;
+
+    function connect() {
+        if (socket) {
+            socket.close();
+        }
+        const staffId = document.getElementById('staffId').value;
+        socket = new WebSocket('ws://' + location.host + '/ws/notifications?staffId=' + staffId);
+
+        socket.onopen = () => setStatus('Conectat ca angajatul ' + staffId + '. Astept notificari...');
+        socket.onclose = () => setStatus('Deconectat');
+
+        // Serverul trimite: { "id": 15, "message": "...", "createdAt": "2026-12-05T06:50:00" }
+        socket.onmessage = (event) => {
+            const notification = JSON.parse(event.data);
+            const item = document.createElement('li');
+            item.textContent = notification.createdAt.substring(11, 19) + ' - ' + notification.message;
+            document.getElementById('list').prepend(item);
+        };
+    }
+
+    function setStatus(text) {
+        document.getElementById('status').textContent = text;
+    }
+</script>
+</body>
+</html>
