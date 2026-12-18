@@ -1,3 +1,4 @@
+// [AI] [Program] chatul de sub grila: serverul calculeaza datele, AI-ul formuleaza raspunsul
 package HospitalStaffScheduling.ai;
 
 import HospitalStaffScheduling.model.ApprovalStatus;

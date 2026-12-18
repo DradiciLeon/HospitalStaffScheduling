@@ -1,3 +1,4 @@
+// [Ture și necesar] logica: CRUD tipuri de tura, nume unic
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.ShiftType;

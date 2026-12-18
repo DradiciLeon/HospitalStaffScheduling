@@ -1,3 +1,4 @@
+// [Angajați] rolurile: DOCTOR (medic) si NURSE (asistent)
 package HospitalStaffScheduling.model;
 
 // Rolurile posibile ale unui angajat.

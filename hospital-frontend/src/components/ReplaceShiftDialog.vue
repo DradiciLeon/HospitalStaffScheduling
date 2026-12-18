@@ -1,3 +1,4 @@
+<!-- [Program] fereastra Inlocuieste tura: colegii eligibili si butonul Inlocuieste -->
 <template>
   <!-- Fereastra de inlocuire: se deschide cand managerul apasa o tura din grila -->
   <v-dialog :model-value="assignment !== null" max-width="520" @update:model-value="close">

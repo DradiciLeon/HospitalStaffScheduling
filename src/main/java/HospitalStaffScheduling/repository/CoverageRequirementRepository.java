@@ -1,3 +1,4 @@
+// [Ture și necesar] acces la tabelul coverage_requirement
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.CoverageRequirement;

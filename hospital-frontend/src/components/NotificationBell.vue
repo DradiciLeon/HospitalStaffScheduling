@@ -1,3 +1,4 @@
+<!-- [Notificări] clopotelul angajatului: lista de notificari si conexiunea live (WebSocket) -->
 <template>
   <!-- Clopotel in bara de sus: numarul arata notificarile primite live de la deschiderea aplicatiei -->
   <v-menu :close-on-content-click="false" @update:model-value="onMenuToggle">

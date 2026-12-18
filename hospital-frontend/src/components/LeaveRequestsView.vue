@@ -1,6 +1,8 @@
+<!-- [Concedii] ecranul managerului: concediile, Aproba / Respinge (in cod: LeaveRequest) -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-4">Concedii</h2>
+    <page-header title="Concedii"
+                 subtitle="Cererile de concediu. Concediile aprobate sunt respectate la generarea programului." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-card class="mb-4 pa-4">

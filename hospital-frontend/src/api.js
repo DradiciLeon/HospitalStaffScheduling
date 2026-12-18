@@ -1,3 +1,4 @@
+// [Comun] adresa serverului (axios) si textele comune: roluri, luni, zile, statusuri
 import axios from 'axios'
 
 // Un singur loc cu adresa serverului Spring Boot. Toate ecranele folosesc obiectul "api",

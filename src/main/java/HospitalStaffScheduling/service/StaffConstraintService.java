@@ -1,3 +1,4 @@
+// [Disponibilitate] [Cererile mele] logica: cerere noua PENDING, aprobare / respingere + notificare
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.ApprovalStatus;

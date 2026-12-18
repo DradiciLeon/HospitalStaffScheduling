@@ -1,3 +1,4 @@
+// [Disponibilitate] [Cererile mele] tabelul staff_constraint: cererile "nu pot lucra" (in site: Disponibilitate)
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

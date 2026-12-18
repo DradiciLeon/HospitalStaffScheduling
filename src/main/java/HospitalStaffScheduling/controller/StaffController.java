@@ -1,3 +1,4 @@
+// [Angajați] [Intrare] [Turele mele] endpointurile /api/staff: CRUD, deactivate / activate, /{id}/shifts
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.ShiftAssignment;

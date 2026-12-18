@@ -1,3 +1,4 @@
+// [Program] endpointurile /api/shift-assignments: candidates si replace (Inlocuieste tura)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.dto.ReplaceShiftRequest;

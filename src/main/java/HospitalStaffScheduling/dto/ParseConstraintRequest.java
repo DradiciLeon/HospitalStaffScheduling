@@ -1,3 +1,4 @@
+// [AI] [Cererile mele] ce trimite butonul Completeaza automat (AI): fraza si autorul
 package HospitalStaffScheduling.dto;
 
 // Fraza de analizat si, optional, cine a scris-o.

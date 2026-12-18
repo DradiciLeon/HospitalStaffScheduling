@@ -1,3 +1,4 @@
+// [Disponibilitate] [Cererile mele] endpointurile /api/staff-constraints: CRUD, approve / reject
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.StaffConstraint;

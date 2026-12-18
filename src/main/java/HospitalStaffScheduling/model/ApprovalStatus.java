@@ -1,3 +1,4 @@
+// [Disponibilitate] starile unei cereri de disponibilitate: PENDING, APPROVED, REJECTED
 package HospitalStaffScheduling.model;
 
 // Starile unei cereri de disponibilitate trimise de un angajat:

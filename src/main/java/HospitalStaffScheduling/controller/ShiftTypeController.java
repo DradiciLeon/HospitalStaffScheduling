@@ -1,3 +1,4 @@
+// [Ture și necesar] endpointurile /api/shift-types (CRUD tipuri de tura)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.ShiftType;

@@ -1,9 +1,8 @@
+<!-- [Disponibilitate] ecranul managerului: cererile "nu pot lucra", Aproba / Respinge (in cod: StaffConstraint) -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-2">Cereri de disponibilitate</h2>
-    <p class="mb-4 text-medium-emphasis">
-      Angajații spun când nu pot lucra. Doar cererile aprobate sunt respectate de algoritm la generarea programului.
-    </p>
+    <page-header title="Disponibilitate"
+                 subtitle="Angajații spun când nu pot lucra. Doar cererile aprobate sunt respectate la generarea programului." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-row>

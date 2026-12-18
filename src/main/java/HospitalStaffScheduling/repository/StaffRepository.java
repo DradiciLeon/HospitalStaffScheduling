@@ -1,3 +1,4 @@
+// [Angajați] acces la tabelul staff
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.Staff;

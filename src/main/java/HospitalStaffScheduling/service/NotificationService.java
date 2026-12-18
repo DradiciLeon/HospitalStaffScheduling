@@ -1,3 +1,4 @@
+// [Notificări] logica: notify() salveaza notificarea si o trimite live
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.Notification;

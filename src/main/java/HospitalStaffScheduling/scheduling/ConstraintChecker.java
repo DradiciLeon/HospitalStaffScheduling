@@ -1,3 +1,4 @@
+// [Program] [Disponibilitate] [Concedii] cele 6 reguli verificate de algoritm (rol, concediu, odihna, ore, disponibilitate)
 package HospitalStaffScheduling.scheduling;
 
 import HospitalStaffScheduling.model.LeaveRequest;

@@ -1,0 +1,60 @@
+/* Stiluri comune pentru toata aplicatia "Garda" */
+
+:root {
+  --ward: #F2F5F4;      /* fundal: alb-verzui de salon */
+  --ink: #17303A;       /* text principal */
+  --muted: #5B6E74;     /* text secundar */
+  --line: #D5DEDB;      /* linii si contururi */
+  --scrub: #0F6B66;     /* verde de uniforma: actiuni */
+  --day: #EFAF3C;       /* tura de zi */
+  --night: #2B3770;     /* tura de noapte */
+}
+
+body,
+.v-application {
+  font-family: 'Public Sans', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+/* Clasele de text din Vuetify au fontul lor; le aducem la fontul aplicatiei */
+.v-application [class*='text-h'],
+.v-application [class*='text-subtitle'],
+.v-application [class*='text-body'] {
+  font-family: inherit !important;
+}
+
+/* Butoane si tab-uri fara MAJUSCULE: se citesc mai usor */
+.v-btn,
+.v-tab {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600;
+}
+
+/* Tabelele: fundal alb, contur fin, cifre aliniate */
+.v-table {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.v-table thead th {
+  font-size: 0.8rem;
+  font-weight: 600 !important;
+  color: var(--muted) !important;
+  background: #F7F9F8;
+}
+
+/* Titlul unei sectiuni dintr-o pagina (ex. "Tipuri de tura") */
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 32px 0 12px;
+}
+
+/* Focus vizibil pentru navigarea cu tastatura */
+:focus-visible {
+  outline: 2px solid var(--scrub);
+  outline-offset: 2px;
+}

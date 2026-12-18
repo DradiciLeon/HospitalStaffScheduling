@@ -1,3 +1,4 @@
+// [Concedii] [Cererile mele] tabelul leave_request: concediile
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

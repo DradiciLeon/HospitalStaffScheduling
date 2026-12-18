@@ -1,3 +1,4 @@
+// [Comun] transforma erorile din baza de date in raspunsuri 409
 package HospitalStaffScheduling.exception;
 
 import org.springframework.dao.DataIntegrityViolationException;

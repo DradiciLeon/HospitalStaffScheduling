@@ -1,3 +1,4 @@
+// [Secții] logica: CRUD sectii, nume unic, nu stergi o sectie cu angajati
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.Department;

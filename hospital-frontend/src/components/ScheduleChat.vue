@@ -1,3 +1,4 @@
+<!-- [Program] [AI] chatul AI de sub grila: intrebari despre program -->
 <template>
   <v-card class="pa-4">
     <h3 class="text-h6 mb-1">Întreabă AI-ul despre acest program</h3>

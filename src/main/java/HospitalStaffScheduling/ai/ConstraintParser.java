@@ -1,3 +1,4 @@
+// [AI] [Cererile mele] butonul Completeaza automat (AI): fraza -> propunere de cerere
 package HospitalStaffScheduling.ai;
 
 import HospitalStaffScheduling.model.ShiftType;

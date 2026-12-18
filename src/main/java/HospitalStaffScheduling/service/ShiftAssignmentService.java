@@ -1,3 +1,4 @@
+// [Program] [Turele mele] logica: candidatii pentru inlocuire, replace(), turele publicate ale unui angajat
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.ApprovalStatus;

@@ -1,9 +1,12 @@
+<!-- [Ture și necesar] ecranul managerului: tipurile de tura (ShiftType) si necesarul pe ture (CoverageRequirement) -->
 <template>
   <v-container>
+    <page-header title="Ture și necesar"
+                 subtitle="Intervalele turelor și câți medici și asistenți trebuie pe fiecare tură, în fiecare secție." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <!-- Partea 1: tipurile de tura (ex. ZI 07:00-19:00) -->
-    <h2 class="text-h5 mb-4">Tipuri de tură</h2>
+    <h2 class="section-title">Tipuri de tură</h2>
     <v-card class="mb-4 pa-4">
       <v-row>
         <v-col cols="12" md="4">
@@ -41,7 +44,7 @@
     </v-table>
 
     <!-- Partea 2: cati oameni trebuie pe fiecare tura, in fiecare sectie -->
-    <h2 class="text-h5 mb-4">Necesar de personal pe tură</h2>
+    <h2 class="section-title">Necesar de personal pe tură</h2>
     <v-card class="mb-4 pa-4">
       <h3 class="text-subtitle-1 mb-2">{{ requirementForm.id ? 'Editează cerința' : 'Cerință nouă' }}</h3>
       <v-row>

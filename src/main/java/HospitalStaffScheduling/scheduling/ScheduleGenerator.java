@@ -1,3 +1,4 @@
+// [Program] algoritmul greedy care construieste programul (butonul Genereaza)
 package HospitalStaffScheduling.scheduling;
 
 import HospitalStaffScheduling.model.CoverageRequirement;

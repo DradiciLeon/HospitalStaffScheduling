@@ -1,3 +1,4 @@
+// [Ture și necesar] endpointurile /api/coverage-requirements (CRUD necesar pe ture)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.CoverageRequirement;

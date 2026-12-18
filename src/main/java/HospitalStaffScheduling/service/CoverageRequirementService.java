@@ -1,3 +1,4 @@
+// [Ture și necesar] logica: CRUD necesar, fara combinatii duplicate
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.CoverageRequirement;

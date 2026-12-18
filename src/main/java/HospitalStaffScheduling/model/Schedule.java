@@ -1,3 +1,4 @@
+// [Program] [Programul secției] tabelul schedule: programul unei sectii pe o luna (DRAFT / PUBLISHED)
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

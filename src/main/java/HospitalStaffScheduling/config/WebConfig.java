@@ -1,3 +1,4 @@
+// [Comun] CORS: permite site-ului (port 8080) sa apeleze serverul
 package HospitalStaffScheduling.config;
 
 import org.springframework.context.annotation.Bean;

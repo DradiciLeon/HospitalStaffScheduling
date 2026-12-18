@@ -1,3 +1,4 @@
+// [Program] ce trimite butonul Genereaza: sectia, anul, luna
 package HospitalStaffScheduling.dto;
 
 // Ce trimite clientul ca sa genereze un program: sectia si luna.

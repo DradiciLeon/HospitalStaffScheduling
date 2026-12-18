@@ -1,3 +1,4 @@
+// [Notificări] conexiunile live: tine minte cine e conectat si trimite notificarile
 package HospitalStaffScheduling.websocket;
 
 import HospitalStaffScheduling.model.Notification;

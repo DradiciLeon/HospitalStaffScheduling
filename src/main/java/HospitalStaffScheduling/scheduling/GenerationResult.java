@@ -1,3 +1,4 @@
+// [Program] rezultatul algoritmului: turele si locurile neacoperite
 package HospitalStaffScheduling.scheduling;
 
 import HospitalStaffScheduling.model.ShiftAssignment;

@@ -1,3 +1,4 @@
+// [AI] legatura cu modelul AI local (Ollama)
 package HospitalStaffScheduling.ai;
 
 import org.springframework.beans.factory.annotation.Value;

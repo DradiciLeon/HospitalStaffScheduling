@@ -1,7 +1,7 @@
+<!-- [Turele mele] ecranul angajatului: turele lui din programele publicate -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-2">Turele mele</h2>
-    <p class="mb-4 text-medium-emphasis">Doar din programele publicate de manager.</p>
+    <page-header title="Turele mele" subtitle="Turele tale din programele publicate de manager." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-switch v-model="onlyUpcoming" label="Doar turele viitoare" color="primary" hide-details class="mb-2" />
@@ -21,7 +21,7 @@
           <td>{{ shift.workDate }}</td>
           <td>{{ weekDayName(shift.workDate) }}</td>
           <td>
-            <v-chip size="small" variant="flat" :color="isNight(shift.shiftType) ? 'indigo' : 'amber-darken-2'">
+            <v-chip size="small" variant="flat" :color="isNight(shift.shiftType) ? 'night' : 'day'">
               {{ shift.shiftType.name }}
             </v-chip>
           </td>

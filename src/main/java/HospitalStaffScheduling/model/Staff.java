@@ -1,3 +1,4 @@
+// [Angajați] tabelul staff: angajatii
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

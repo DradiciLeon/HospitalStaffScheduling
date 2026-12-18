@@ -1,6 +1,8 @@
+<!-- [Cererile mele] [Disponibilitate] [Concedii] [AI] ecranul angajatului: trimite cereri de disponibilitate (cu AI) si de concediu -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-4">Cererile mele</h2>
+    <page-header title="Cererile mele"
+                 subtitle="Spune când nu poți lucra sau cere concediu. Răspunsul managerului apare aici și în notificări." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-row>

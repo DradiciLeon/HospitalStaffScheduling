@@ -1,3 +1,4 @@
+// [Secții] tabelul department: sectiile
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

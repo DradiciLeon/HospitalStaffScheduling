@@ -1,3 +1,4 @@
+// [Secții] endpointurile /api/departments (CRUD)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.Department;

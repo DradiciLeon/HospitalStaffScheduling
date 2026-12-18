@@ -1,3 +1,4 @@
+// [Ture și necesar] tabelul coverage_requirement: necesarul de oameni pe tura
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

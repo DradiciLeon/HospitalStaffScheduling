@@ -1,28 +1,43 @@
+<!-- [Intrare] [Meniu] scheletul site-ului: meniul lateral, cine e logat, butonul Iesire, ecranul curent -->
 <template>
   <v-app>
-    <v-app-bar color="primary" density="comfortable">
-      <v-app-bar-title>Planificare ture – Spital</v-app-bar-title>
+    <!-- Nimeni logat -> ecranul de login ocupa toata pagina -->
+    <login-view v-if="!user" @login="login" />
 
-      <!-- Dreapta: clopotelul (doar pentru angajat), cine e logat si iesirea -->
-      <template v-if="user" #append>
-        <notification-bell v-if="user.role === 'EMPLOYEE'" :staff-id="user.staffId" />
-        <v-chip class="mx-2" variant="outlined">
-          {{ user.role === 'MANAGER' ? 'Manager' : user.name }}
-        </v-chip>
-        <v-btn variant="text" @click="logout">Ieșire</v-btn>
-      </template>
-    </v-app-bar>
+    <template v-else>
+      <!-- Meniul lateral: fix pe ecrane late, ascuns (cu buton) pe telefon -->
+      <v-navigation-drawer v-model="drawer" :permanent="wide" color="ink" width="236">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Gardă</span>
+        </div>
 
-    <v-main>
-      <!-- Nimeni logat -> ecranul de login -->
-      <login-view v-if="!user" @login="login" />
+        <v-list nav density="comfortable" class="menu">
+          <v-list-item v-for="item in menu" :key="item.value" :prepend-icon="item.icon" :title="item.title"
+                       :active="tab === item.value" @click="selectTab(item.value)" />
+        </v-list>
 
-      <template v-else>
-        <!-- Meniul depinde de rol: managerul administreaza, angajatul vede ce il priveste -->
-        <v-tabs v-model="tab" color="primary" show-arrows>
-          <v-tab v-for="item in menu" :key="item.value" :value="item.value">{{ item.title }}</v-tab>
-        </v-tabs>
-        <v-divider />
+        <!-- Jos in meniu: cine e logat si iesirea -->
+        <template #append>
+          <div class="who">
+            <div class="who-name">{{ user.name }}</div>
+            <div class="who-role">{{ user.role === 'MANAGER' ? 'Toate secțiile' : (user.departmentName || 'Angajat') }}</div>
+            <v-btn variant="outlined" size="small" class="mt-3" @click="logout">Ieșire</v-btn>
+          </div>
+        </template>
+      </v-navigation-drawer>
+
+      <!-- Bara de sus doar pe ecrane inguste: buton pentru meniu -->
+      <v-app-bar v-if="!wide" flat color="ink" density="comfortable">
+        <v-app-bar-nav-icon @click="drawer = !drawer" />
+        <v-app-bar-title class="brand-name">Gardă</v-app-bar-title>
+      </v-app-bar>
+
+      <v-main>
+        <!-- Clopotelul de notificari, doar pentru angajat -->
+        <div v-if="user.role === 'EMPLOYEE'" class="main-top">
+          <notification-bell :staff-id="user.staffId" />
+        </div>
 
         <!-- Ecranele managerului -->
         <template v-if="user.role === 'MANAGER'">
@@ -41,8 +56,8 @@
                                     :department-id="user.departmentId" />
           <my-requests-view v-if="tab === 'myRequests'" :staff-id="user.staffId" />
         </template>
-      </template>
-    </v-main>
+      </v-main>
+    </template>
   </v-app>
 </template>
 
@@ -59,19 +74,20 @@ import MyShiftsView from './components/MyShiftsView.vue'
 import DepartmentScheduleView from './components/DepartmentScheduleView.vue'
 import MyRequestsView from './components/MyRequestsView.vue'
 
+// Meniurile pe roluri; icon = pictograma din Material Design Icons
 const MANAGER_MENU = [
-  { title: 'Program', value: 'schedule' },
-  { title: 'Disponibilitate', value: 'availability' },
-  { title: 'Concedii', value: 'leaves' },
-  { title: 'Angajați', value: 'staff' },
-  { title: 'Secții', value: 'departments' },
-  { title: 'Ture și necesar', value: 'coverage' }
+  { title: 'Program', value: 'schedule', icon: 'mdi-calendar-month' },
+  { title: 'Disponibilitate', value: 'availability', icon: 'mdi-calendar-remove' },
+  { title: 'Concedii', value: 'leaves', icon: 'mdi-beach' },
+  { title: 'Angajați', value: 'staff', icon: 'mdi-account-group' },
+  { title: 'Secții', value: 'departments', icon: 'mdi-hospital-building' },
+  { title: 'Ture și necesar', value: 'coverage', icon: 'mdi-clock-outline' }
 ]
 
 const EMPLOYEE_MENU = [
-  { title: 'Turele mele', value: 'myShifts' },
-  { title: 'Programul secției', value: 'departmentSchedule' },
-  { title: 'Cererile mele', value: 'myRequests' }
+  { title: 'Turele mele', value: 'myShifts', icon: 'mdi-calendar-account' },
+  { title: 'Programul secției', value: 'departmentSchedule', icon: 'mdi-calendar-month' },
+  { title: 'Cererile mele', value: 'myRequests', icon: 'mdi-file-document-edit-outline' }
 ]
 
 export default {
@@ -94,13 +110,19 @@ export default {
   data() {
     return {
       user: this.loadSavedUser(),
-      tab: null
+      tab: null,
+      drawer: true
     }
   },
 
   computed: {
     menu() {
       return this.user && this.user.role === 'MANAGER' ? MANAGER_MENU : EMPLOYEE_MENU
+    },
+
+    // Ecran lat (laptop) -> meniul ramane mereu vizibil
+    wide() {
+      return this.$vuetify.display.mdAndUp
     }
   },
 
@@ -129,6 +151,14 @@ export default {
       return saved ? JSON.parse(saved) : null
     },
 
+    selectTab(value) {
+      this.tab = value
+      // Pe telefon, meniul se inchide dupa alegere
+      if (!this.wide) {
+        this.drawer = false
+      }
+    },
+
     login(user) {
       this.user = user
       window.localStorage.setItem('user', JSON.stringify(user))
@@ -143,3 +173,52 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 20px 18px;
+}
+
+/* Semnul aplicatiei: un cerc jumatate zi (chihlimbar), jumatate noapte (indigo) */
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--day) 50%, #5E6BB5 50%);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+}
+
+.brand-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Elementul activ din meniu: fundal discret si o bara chihlimbar in stanga */
+.menu :deep(.v-list-item--active) {
+  box-shadow: inset 3px 0 0 var(--day);
+}
+
+.who {
+  padding: 16px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.who-name {
+  font-weight: 600;
+}
+
+.who-role {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.main-top {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 24px 0;
+}
+</style>

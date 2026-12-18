@@ -1,3 +1,4 @@
+// [Concedii] acces la tabelul leave_request (@Query findLeavesInPeriod)
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.LeaveRequest;

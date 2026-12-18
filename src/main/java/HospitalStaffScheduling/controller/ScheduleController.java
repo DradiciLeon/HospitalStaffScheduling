@@ -1,3 +1,4 @@
+// [Program] [Programul secției] endpointurile /api/schedules: lista, turele unui program, generate, publish
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.dto.GenerateScheduleRequest;

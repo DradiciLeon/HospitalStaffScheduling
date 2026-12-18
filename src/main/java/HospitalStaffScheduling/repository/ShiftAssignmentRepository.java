@@ -1,3 +1,4 @@
+// [Program] [Programul secției] [Turele mele] acces la tabelul shift_assignment (doua @Query proprii)
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.ScheduleStatus;

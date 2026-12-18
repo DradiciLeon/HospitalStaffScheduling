@@ -1,6 +1,8 @@
+<!-- [Program] ecranul managerului: alege sectia si luna, Genereaza, Publica -->
 <template>
   <v-container fluid>
-    <h2 class="text-h5 mb-4">Program lunar</h2>
+    <page-header title="Program lunar"
+                 subtitle="Alege secția și luna, generează programul, verifică-l, apoi publică-l pentru angajați." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <!-- Alegerea sectiei si a lunii; la orice schimbare se incarca programul existent -->
@@ -38,7 +40,6 @@
     </v-alert>
     <v-alert v-else-if="justGenerated" type="success" class="mb-4">Toate turele au fost acoperite.</v-alert>
 
-    <p v-if="schedule" class="text-medium-emphasis mb-1">Apasă pe o tură ca să o dai altui coleg.</p>
     <schedule-grid v-if="schedule" class="mb-6" :staff="departmentStaff" :assignments="assignments"
                    :year="Number(year)" :month="month" clickable @select="selectedAssignment = $event" />
 

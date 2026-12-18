@@ -1,6 +1,8 @@
+<!-- [Angajați] ecranul managerului: adauga / editeaza / dezactiveaza / sterge angajati (in cod: Staff) -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-4">Angajați</h2>
+    <page-header title="Angajați"
+                 subtitle="Cine lucrează în fiecare secție. Pe cei care pleacă îi dezactivezi, ca istoricul lor să rămână." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-card class="mb-4 pa-4">

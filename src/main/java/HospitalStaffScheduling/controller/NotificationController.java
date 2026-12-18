@@ -1,3 +1,4 @@
+// [Notificări] endpointurile /api/notifications (lista notificarilor)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.Notification;

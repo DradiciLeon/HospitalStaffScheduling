@@ -1,3 +1,4 @@
+// [Secții] acces la tabelul department
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.Department;

@@ -1,3 +1,4 @@
+// [Program] [Programul secției] [Turele mele] tabelul shift_assignment: o casuta din program (cine, ce zi, ce tura)
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

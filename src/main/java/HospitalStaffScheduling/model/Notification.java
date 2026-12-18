@@ -1,3 +1,4 @@
+// [Notificări] tabelul notification: mesajele pentru angajati
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

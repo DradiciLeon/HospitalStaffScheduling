@@ -1,7 +1,7 @@
+<!-- [Programul secției] ecranul angajatului: grila publicata a sectiei, cu randul lui evidentiat -->
 <template>
   <v-container fluid>
-    <h2 class="text-h5 mb-2">Programul secției</h2>
-    <p class="mb-4 text-medium-emphasis">Programul publicat al secției tale. Rândul tău este evidențiat.</p>
+    <page-header title="Programul secției" subtitle="Programul publicat al secției tale. Rândul tău este evidențiat." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <v-row>

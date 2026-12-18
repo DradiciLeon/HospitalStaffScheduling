@@ -1,3 +1,4 @@
+// [Angajați] logica: CRUD angajati, dezactivare / reactivare
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.model.Department;

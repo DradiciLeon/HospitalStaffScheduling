@@ -1,3 +1,4 @@
+// [Disponibilitate] acces la tabelul staff_constraint
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.ApprovalStatus;

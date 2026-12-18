@@ -1,3 +1,4 @@
+// [Notificări] acces la tabelul notification
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.Notification;

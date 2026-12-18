@@ -1,3 +1,4 @@
+// [Ture și necesar] acces la tabelul shift_type
 package HospitalStaffScheduling.repository;
 
 import HospitalStaffScheduling.model.ShiftType;

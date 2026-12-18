@@ -1,3 +1,4 @@
+// [AI] [Program] [Cererile mele] endpointurile /api/ai: parse-constraint (completare cu AI) si schedules/{id}/ask (chatul)
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.ai.ConstraintParser;

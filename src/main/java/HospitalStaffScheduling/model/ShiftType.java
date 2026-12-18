@@ -1,3 +1,4 @@
+// [Ture și necesar] tabelul shift_type: tipurile de tura (ZI, NOAPTE)
 package HospitalStaffScheduling.model;
 
 import jakarta.persistence.Column;

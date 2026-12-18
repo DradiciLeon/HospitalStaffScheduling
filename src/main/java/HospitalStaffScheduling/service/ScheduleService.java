@@ -1,3 +1,4 @@
+// [Program] [Programul secției] logica: generate() ruleaza algoritmul, publish() publica si trimite notificari
 package HospitalStaffScheduling.service;
 
 import HospitalStaffScheduling.dto.GenerateScheduleRequest;

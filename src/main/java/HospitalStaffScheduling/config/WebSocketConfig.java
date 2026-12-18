@@ -1,3 +1,4 @@
+// [Notificări] deschide adresa /ws/notifications
 package HospitalStaffScheduling.config;
 
 import HospitalStaffScheduling.websocket.NotificationSocketHandler;

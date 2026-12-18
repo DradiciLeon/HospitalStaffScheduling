@@ -1,6 +1,7 @@
+<!-- [Secții] ecranul managerului: adauga / editeaza / sterge sectii (in cod: Department) -->
 <template>
   <v-container>
-    <h2 class="text-h5 mb-4">Secții</h2>
+    <page-header title="Secții" subtitle="Secțiile spitalului și numărul minim de oameni pe o tură." />
     <v-alert v-if="error" type="error" class="mb-4">{{ error }}</v-alert>
 
     <!-- Acelasi formular pentru adaugare si editare: daca form.id exista, editam -->

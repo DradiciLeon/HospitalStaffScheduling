@@ -1,3 +1,4 @@
+// [Program] ce primeste site-ul dupa generare: programul, nr. de ture, locurile neacoperite
 package HospitalStaffScheduling.dto;
 
 import HospitalStaffScheduling.model.Schedule;

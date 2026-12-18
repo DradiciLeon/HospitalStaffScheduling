@@ -1,3 +1,4 @@
+// [Concedii] [Cererile mele] endpointurile /api/leave-requests: CRUD, approve / reject
 package HospitalStaffScheduling.controller;
 
 import HospitalStaffScheduling.model.LeaveRequest;
